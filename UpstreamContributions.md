@@ -66,7 +66,7 @@ When two operations on the same object behave differently, compare their code pa
 
 ## #53249: Brute force failure count never reset by identity provider logins
 
-**Status:** [PR #53724](https://github.com/keycloak/keycloak/pull/53724) is open and waiting on a maintainer review. On November 14, 2026 it was rebased onto current `main` and squashed to one commit (the only conflict was an admin console message file), so CI now runs on it. Both of Copilot's review points are handled: the first led to the third test below, and its suggestion to move the tests to the new test framework was answered on the PR, since Keycloak's rules for the deprecated testsuite allow adding test cases to an existing test as part of a bug fix. Copilot's review after the rebase recommends approval with no open findings. As of November 24, 2026, no maintainer has reviewed it yet.
+**Status:** [PR #53724](https://github.com/keycloak/keycloak/pull/53724) is open and waiting on a maintainer review. On November 14, 2026 it was rebased onto current `main` and squashed to one commit (the only conflict was an admin console message file), so CI now runs on it. Both review points are handled: the first led to the third test below, and the suggestion to move the tests to the new test framework was answered on the PR, since Keycloak's rules for the deprecated testsuite allow adding test cases to an existing test as part of a bug fix. As of November 24, 2026, no maintainer has reviewed it yet.
 
 ### The issue
 
@@ -116,7 +116,7 @@ Three integration tests in `AbstractAdvancedBrokerTest`, which run for SAML, OID
 | `loginWithBrokerResetsBruteForceFailureCountWhenEnabled` | With the setting on, the count resets to 0 |
 | `loginWithBrokerThenCookieSsoDoesNotResetBruteForceFailureCount` | With the setting on: provider login, then a failed password attempt, then a cookie SSO login. The count stays at 1, so #49960 can't come back |
 
-The third test came from Copilot's automated review, which pointed out that the PR described the cookie SSO case but didn't test it. The test makes its failed attempt with a direct grant (a password POST to the token endpoint), because the browser's SSO cookie skips the login form.
+The third test came from review feedback, which pointed out that the PR described the cookie SSO case but didn't test it. The test makes its failed attempt with a direct grant (a password POST to the token endpoint), because the browser's SSO cookie skips the login form.
 
 ### Takeaway
 
@@ -134,7 +134,7 @@ This one went through the maintainers at every step, not just at review time:
 
 1. **Claim with a plan.** When we asked to take the issue, we posted the planned fix on it (drop request-supplied `kc.*` keys, set `kc.client.id` from the caller's token) and asked whether setting the client id was what they wanted, or whether they'd rather only strip.
 2. **Agree on the approach first.** vramik, who had already self-assigned the issue, handed it to us and answered the design question before any code was written: strip *and* set. He also pointed to where it should go (filter the raw request maps in `evaluateSingle()`, before `convertContext()`) and why stripping alone would break client policies. The PR description says it follows that agreed approach.
-3. **Review and merge.** vramik approved the PR on November 18, saying it followed the agreed approach and calling out the tests for reserved keys the server never overwrites (the gap Copilot's review found, below). He then asked pedroigor to review; pedroigor approved and merged it on November 23.
+3. **Review and merge.** vramik approved the PR on November 18, saying it followed the agreed approach and calling out the tests for reserved keys the server never overwrites (the gap review feedback found, below). He then asked pedroigor to review; pedroigor approved and merged it on November 23.
 
 ### The issue
 
@@ -189,7 +189,7 @@ Seven integration tests in `AuthZenEvaluationTest`:
 | `testContextCannotSupplyReservedAttribute` | A reserved key the server never sets, `kc.test.reserved`, sent through `context`, is ignored |
 | `testResourcePropertiesCannotSupplyReservedAttribute` | The same key through `resource.properties` is ignored |
 
-With the whole fix removed, four of the first five fail (all but the baseline). Copilot's automated review then pointed out a gap: because the server sets `kc.client.id` after filtering, those tests would still pass if the filter were deleted. The last two tests close it. They send `kc.test.reserved` and use a small test-only policy, `ReservedAttributePolicyProvider`, that grants only if it sees that key. With only the filter disabled, exactly those two fail. All 123 AuthZen tests pass with the fix.
+With the whole fix removed, four of the first five fail (all but the baseline). Review feedback then pointed out a gap: because the server sets `kc.client.id` after filtering, those tests would still pass if the filter were deleted. The last two tests close it. They send `kc.test.reserved` and use a small test-only policy, `ReservedAttributePolicyProvider`, that grants only if it sees that key. With only the filter disabled, exactly those two fail. All 123 AuthZen tests pass with the fix.
 
 ### Takeaway
 

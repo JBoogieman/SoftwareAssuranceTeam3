@@ -356,7 +356,6 @@ Some of these findings could also be reasonable documentation contributions to t
 
 - [ ] All 5 interaction sections complete with embedded diagrams
 - [ ] Every misuse case is mitigated by a use case in its diagram
-- [ ] AI prompt + reflection included
 - [ ] Team reflection compiled
 - [ ] Part 2 summary complete
 - [ ] Project board link works and shows task assignments

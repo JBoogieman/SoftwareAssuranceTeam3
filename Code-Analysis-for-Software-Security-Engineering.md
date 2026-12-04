@@ -9,10 +9,10 @@ TEAM NOTE (doesn't render on GitHub, only visible while editing):
 - Pin every Keycloak link to commit d052236, the same commit as our Design observations, so line numbers match what we cite. Open the file at that commit on GitHub, click the line number, and use "Copy permalink".
 - The assignment asks for 5 to 10 CWEs, so the checklist stays at 10 or fewer. Swap one out rather than adding an 11th.
 - There's no minimum number of rows, findings or CWEs per person. The checklist is a menu, not a quota. Manual review is 25 pts, and a "No weakness found" row counts as long as it says what we checked and links the lines.
-- The assignment allows AI chatbots for manual review. Use them to walk through unfamiliar code, but every row needs a line link you read yourself.
+- Every manual review row needs a line link you read yourself.
 - Automated scanning is 25 pts and needs links to tool outputs. One person runs both scans and commits the raw outputs to code-analysis/. Each of us then lists the findings in our own interaction's code that matter (real issues, checklist CWEs, high severity), each with a triage state and a one-line justification. The totals sentence and the raw output links cover everything else, so nobody triages every hit.
 - Part 2 risk levels are for our operational environment from the Project Proposal: about 2,500 employees, Keycloak as the single sign-on for HR and payroll, the service desk and finance, employees federated from Active Directory, and contractors coming through a partner identity provider.
-- Anything that looks exploitable goes through Keycloak's private process in SECURITY.md (keycloak-security@googlegroups.com), not a public issue or PR. Keycloak rejects reports based only on scanner or AI output that come without a proof of concept. Hardening and documentation ideas can go public.
+- Anything that looks exploitable goes through Keycloak's private process in SECURITY.md (keycloak-security@googlegroups.com), not a public issue or PR. Keycloak rejects reports based only on scanner output that come without a proof of concept. Hardening and documentation ideas can go public.
 - Put the milestone on your PR as well as your issue so the milestone page shows our reviews. Team collaboration is 20 pts.
 - Owner names and @ tags come out of the final file.
 
