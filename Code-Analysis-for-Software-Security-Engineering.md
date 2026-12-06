@@ -468,10 +468,20 @@ Most of what this review found are defaults rather than bugs, so documentation i
 
 #### What did we learn from this assignment?
 
-TBD
+As a team, we learned that implementing a security control does not necessarily mean that it is enabled or enforced by default. Reviewing Keycloak's source code helped us better understand how authentication workflows, credential management, administrative permissions, identity brokering and directory federation operate beyond what is described in the documentation.
+
+Many of the security gaps identified in our earlier deliverables were confirmed to be configuration-dependent. Controls such as brute-force protection, password policies, authentication event logging and secure LDAP communication require appropriate configuration. We also learned that administrative permissions can be broader than their names suggest and that roles granted through external identity providers and Active Directory can introduce additional security risks.
+
+This assignment strengthened our ability to trace security requirements, assurance case claims and threat model findings to actual source code implementations. We also learned the importance of distinguishing confirmed weaknesses from suspected issues, documenting limitations and following responsible disclosure procedures when investigating potential vulnerabilities.
+
+From a project management perspective, we gained a better understanding of the time required to review and contribute to a large open-source project, particularly when coordinating code reviews and waiting for upstream maintainer responses.
 
 #### What did we find most useful?
 
-TBD
+We found the combination of manual code review, the CWE checklist and automated security scanning particularly useful. Comparing Semgrep and CodeQL findings with the surrounding source code helped us distinguish actual security concerns from false positives. Manual review also identified insecure defaults, configuration-dependent weaknesses and permission-related risks that the automated scanners did not detect.
+
+Tracing our findings to exact source code lines at a pinned commit was valuable because it made our evidence consistent, reproducible and verifiable. It also allowed us to revisit assumptions from our previous deliverables and confirm whether specific security protections were implemented correctly.
+
+The assignment demonstrated the practical value of combining automated tools with manual analysis and considering the operational environment when assessing security risks. It also strengthened our understanding of how external directory groups, administrative permissions and authentication configurations influence application security in real-world deployments.
 
 <!-- Compiled from individual reflections in the issue: What did you learn? What did you find most useful? -->
